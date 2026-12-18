@@ -3,7 +3,7 @@ name: Browser demo
 on:
   push:
     branches: [main]
-    paths: ["web/**", "sim/urdf/meshes/**"]
+    paths: ["web/**", "sim/urdf/meshes/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
@@ -13,6 +13,8 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
+      - run: npm install && npm test                # every recorded run must load and match the simulation before it goes live
+        working-directory: web
       - run: |
           mkdir _site
           cp web/index.html web/app.mjs web/run.mjs web/moving.mjs web/screen.mjs web/system.mjs _site/

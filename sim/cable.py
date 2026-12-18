@@ -72,7 +72,7 @@ def play(kind, build, every=1, speed=1., film=None, t_end=None):
 def start(q):
     """The bending part of the hose, cut from the drawn curve: from the wrist to where it is pulled straight."""
     P, _, D = hose.curve(q); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L = min(hose.FREE, s[-1] - .03); u = np.linspace(0, L, 30); X = np.array([np.interp(u, s, P[:, i]) for i in range(3)]).T
-    return X[0] + (X - X[0]) * (hose.FREE / L)                           # shortcut: if the wrist is closer to the guide than FREE, the start shape is stretched a little and settles by itself
+    return X[0] + (X - X[0]) * (hose.FREE / L)                           # shortcut: if the wrist is closer to the guide than FREE, the start shape is stretched a little and settles by itself; solve for the true curve if play() reports "unstable" at the start
 def layout(sp, names, org, q0, kind):
     """Wrist -> bending hose -> spring balancer pulling towards the roller guide above."""
     ch, L, pose = chain(sp, "h_t", sp.body("tool"), to_body(None, kind, names, org, q0, "tool", start(q0)), cone=(-hose.TORCH[1], 22))
@@ -109,5 +109,5 @@ class Rehearsal:
 if __name__ == "__main__":
     import time
     t = time.time(); kind = sys.argv[1]; r = play(kind, layout, t_end=float(sys.argv[2]) if len(sys.argv) > 2 and float(sys.argv[2]) else None)
-    if isinstance(r, dict): print(kind, r)
+    if isinstance(r, dict): print(kind, r); sys.exit(1)                       # unstable: nothing saved, so nothing may be packed
     else: print(kind, r[0], "%.0f s" % (time.time() - t)); len(sys.argv) == 3 or (np.save(f"assets/hose_{kind}{NO}.npy", r[3]), np.save(f"assets/log_{kind}{NO}.npy", r[1]), np.save(f"assets/tg_{kind}{NO}.npy", r[2]))

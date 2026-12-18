@@ -11,8 +11,8 @@ const N = {
   arm: [600, 660, 'arm_ctrl', '6 joints'], slide: [860, 660, 'slide_ctrl', 'rails, clamp'],
   hw: [730, 790, 'ros2_control', 'motors, CAN'],
 };
-const E = [['weld_ai', 'job', ''], ['camera', 'locator', ''], ['locator', 'job', ''], ['laser', 'seams', ''], ['seams', 'job', ''],
-  ['job', 'planner', ''], ['planner', 'arm', ''], ['planner', 'slide', ''], ['arm', 'hw', ''], ['slide', 'hw', ''], ['job', 'welder', ''], ['job', 'hmi', '']];
+const E = [['weld_ai', 'job'], ['camera', 'locator'], ['locator', 'job'], ['laser', 'seams'], ['seams', 'job'],
+  ['job', 'planner'], ['planner', 'arm'], ['planner', 'slide'], ['arm', 'hw'], ['slide', 'hw'], ['job', 'welder'], ['job', 'hmi']];
 const ACTIVE = { look: ['camera', 'locator', 'job', 'hmi'], scan: ['laser', 'seams', 'job', 'arm', 'hw', 'hmi'], move: ['planner', 'arm', 'job', 'hw', 'hmi'],
   out: ['planner', 'arm', 'job', 'hw', 'hmi'], in: ['planner', 'arm', 'job', 'hw', 'hmi'], slide: ['planner', 'slide', 'job', 'hw', 'hmi'],
   preflow: ['welder', 'job', 'hmi'], weld: ['arm', 'welder', 'job', 'hw', 'hmi'], turn: ['hmi', 'job'] };
@@ -34,10 +34,9 @@ export function makeSystem() {
     });
     text('ROS 2 NODES', 32, 186, 26, C.mute, 700, 'left'); text('lit = working now', W - 32, 186, 24, C.mute, 500, 'right');
     const act = new Set(ACTIVE[tag] || []);
-    for (const [a, b, label] of E) {                                        // topics and actions between nodes
+    for (const [a, b] of E) {                                        // topics and actions between nodes
       const [x1, y1] = N[a], [x2, y2] = N[b], on = act.has(a) && act.has(b);
       g.strokeStyle = on ? C.on : C.line; g.lineWidth = on ? 4 : 2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
-      if (label) text(label, (x1 + x2) / 2 + 6, (y1 + y2) / 2 - 8, 15, on ? C.on : C.mute, 500, 'left');
     }
     for (const [key, [x, y, name, what]] of Object.entries(N)) {
       const on = act.has(key) || key === 'weld_ai', col = key === 'weld_ai' ? C.ai : C.on;

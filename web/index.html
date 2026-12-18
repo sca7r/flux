@@ -19,7 +19,8 @@
   #doing { top: 16px; right: 16px; padding: 12px 16px; min-width: 240px; max-width: calc(100vw - 32px); }
   #doing b { display: block; font-size: 16px; font-weight: 600; }
   #doing span { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
-  #panel { left: 50%; transform: translateX(-50%); bottom: 16px; padding: 12px; display: grid; gap: 10px; width: min(720px, calc(100vw - 32px)); }
+  #panel { left: calc((100vw - var(--inset, 0px)) / 2); transform: translateX(-50%); bottom: 16px; width: min(720px, calc(100vw - var(--inset, 0px) - 32px)); }
+  #panel .body { padding: 2px 12px 12px; display: grid; gap: 10px; }
   .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   button { height: 34px; min-width: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink);
     font: inherit; font-size: 13px; cursor: pointer; transition: background .15s; }
@@ -41,12 +42,32 @@
   #close { position: sticky; top: 0; float: right; }
   .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
   .flow span { background: #f0f0f3; border: 1px solid var(--line); border-radius: 9px; padding: 5px 9px; } .flow i { color: var(--mute); font-style: normal; }
-  #screen { right: 16px; bottom: 16px; width: min(400px, 26vw); padding: 6px; line-height: 0; }
-  #screen canvas { width: 100%; border-radius: 12px; }
-  #system { left: 16px; bottom: 16px; width: min(400px, 26vw); padding: 6px; line-height: 0; }
-  #system canvas { width: 100%; border-radius: 12px; }
-  @media (max-width: 1180px) { #screen, #system { display: none; } }
-  @media (max-width: 760px) { #title p { display: none; } #doing { min-width: 0; max-width: calc(100vw - 150px); padding: 8px 12px; } #doing b { font-size: 14px; } }
+  /* the two displays: a column on the right; every .win can be dragged by its bar and minimised (app.mjs) */
+  #dock { position: fixed; top: 92px; right: 16px; display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+    --w: min(380px, 28vw, calc((100vh - 190px) * .56)); }
+  #dock .win { position: static; width: var(--w); pointer-events: auto; }
+  #dock .win.moved { position: fixed; }
+  #dock .body { padding: 0 6px 6px; line-height: 0; } #dock canvas { width: 100%; border-radius: 12px; }
+  .win.front { z-index: 1; }
+  .win.min .body { display: none !important; }            /* also over #panel's grid */
+  .bar { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 6px 0 12px; color: var(--mute); font-size: 12px; font-weight: 600;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .bar:active { cursor: grabbing; }
+  .bar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar button { width: 26px; min-width: 0; height: 24px; padding: 0; border-radius: 8px; line-height: 1; }
+  @media (max-width: 1180px) { #dock { --w: min(300px, calc(100vw - 32px)); } }
+  @media (max-width: 760px), (max-height: 500px) {       /* phones, upright and sideways: compact cards, finger-sized buttons */
+    #title { padding: 10px 14px; } #title p { display: none; }
+    #doing { min-width: 0; max-width: calc(100vw - 165px); padding: 8px 12px; }
+    #doing b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #dock { top: 76px; }
+    .bar { height: 40px; } .bar button { width: 40px; height: 34px; font-size: 16px; }
+  }
+  @media (max-width: 760px) { #runs { display: grid; grid-template-columns: 1fr 1fr; } #runs button { padding: 0 4px; font-size: 12.5px; } }
+  @media (max-height: 500px) {                             /* sideways: the two displays next to each other */
+    #dock { flex-direction: row; align-items: flex-start; --w: 220px; }
+    #panel .body { padding-bottom: 8px; gap: 6px; }
+  }
 </style>
 </head>
 <body>
@@ -87,7 +108,7 @@
   <table>
     <tr><td>Language model</td><td>Qwen, run locally. Decides <i>what</i> and <i>how</i>: seams, order, wire speed, voltage. Every answer is checked before the robot moves; it is scored on a 40-case test set (asks when it must, refuses what it cannot do)</td></tr>
     <tr><td>Geometry and planning</td><td>Decide <i>where</i>: welding needs about 1 mm, every time, and a reason when it fails. A model that maps pixels straight to motors (a VLA) cannot promise that yet</td></tr>
-    <tr><td>Learning next</td><td>Every run records the scans, the plan and the motion: training data for seam detection from images and for predicting bead quality from settings</td></tr>
+    <tr><td>Learning from jobs</td><td>Every weld AI job is recorded: the request, each plan, what the checker refused, the operator's yes or no and how the welds turned out. Jobs with only good welds become training examples for Qwen</td></tr>
   </table>
 
   <h3>Simulation first</h3>
@@ -103,13 +124,17 @@
      Both rigs carry the same wire feeder on the moving axis, so the torch hose stays short; a weighted take-up wheel gives and takes back the hose the arm pulls out.</p>
 
   <h3>On this page</h3>
-  <p>A recorded physics run: MuJoCo sets the joint angles frame by frame and every part follows. Bottom left: the job flow and the nodes working
-     right now. Bottom right: the operator screen (also on the table rig's touch screen). Red: laser. White flash: camera. Faint orange dots: welds planned, not yet done.</p>
+  <p>A recorded physics run: MuJoCo sets the joint angles frame by frame and every part follows. Right: the job flow and the nodes working
+     right now, and the operator screen (also on the table rig's touch screen). Drag a window by its top bar, minimise it with –, double-click the bar to put it back. Red: laser. White flash: camera. Faint orange dots: welds planned, not yet done.</p>
 </div>
-<div id="screen" class="card" title="The operator screen"></div>
-<div id="system" class="card" title="The cell software, live"></div>
+<div id="dock">
+  <div id="system" class="card win"><div class="bar"><span>Cell software</span><button aria-label="Minimise cell software">–</button></div><div class="body"></div></div>
+  <div id="screen" class="card win"><div class="bar"><span>Operator screen</span><button aria-label="Minimise operator screen">–</button></div><div class="body"></div></div>
+</div>
 <div id="doing" class="card"><b id="what">&nbsp;</b><span id="progressline">&nbsp;</span></div>
-<div id="panel" class="card">
+<div id="panel" class="card win">
+  <div class="bar"><span>Runs and playback</span><button aria-label="Minimise runs and playback">–</button></div>
+  <div class="body">
   <div class="row" id="runs"></div>
   <div class="row">
     <button id="play" title="Play / pause (space)">❚❚</button>
@@ -117,7 +142,14 @@
     <span id="clock"></span>
     <span class="row" id="speeds"></span>
   </div>
+  </div>
 </div>
+<script>
+  // a download failed while the loading page is up (library, robot or recording): say so instead of waiting forever
+  for (const type of ['error', 'unhandledrejection']) addEventListener(type, () => {
+    document.getElementById('progress').textContent = 'Could not load the demo. Check your connection, then reload the page.';
+  }, true);
+</script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }

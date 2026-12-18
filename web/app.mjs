@@ -62,8 +62,8 @@ let run = null, robot = [], tubes = [], beads = null, beadAt = [], partFrame = n
 let ghost = null, ghostFrom = [], seamOf = [], seamMM = [], seamN = [], tipAt = null, scanFrames = [];
 const screen = makeScreen(), screenTex = new THREE.CanvasTexture(screen.canvas); screenTex.colorSpace = THREE.SRGBColorSpace;
 let screenMesh = null;
-$('screen').append(screen.canvas);
-const system = makeSystem(); $('system').append(system.canvas);
+$('screen').querySelector('.body').append(screen.canvas);
+const system = makeSystem(); $('system').querySelector('.body').append(system.canvas);
 let stageAt = [];
 const LIMIT = [13.1, 40, 19, 5, 5, 5], SLIDE_N = 5 / 0.0159;                // motor limits: joints N·m, slides N (RS00 on a 20-tooth pulley)
 const NAMES = ['Base', 'Shoulder', 'Elbow', 'Wrist 1', 'Wrist 2', 'Wrist 3'];
@@ -248,9 +248,44 @@ addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); togg
 $('time').oninput = e => { frame = +e.target.value; draw(frame); };
 const resize = () => {
   renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight;
-  camera.fov = camera.aspect < 1 ? 62 : 40; camera.updateProjectionMatrix();
+  camera.fov = camera.aspect < 1 ? 62 : 40;
+  // while a display stands open in the right column, the robot and the run tabs are centred in the space left of it
+  const open = innerWidth > 1180 && document.querySelector('#dock .win:not(.min):not(.moved)'), inset = open ? open.offsetWidth + 16 : 0;
+  document.documentElement.style.setProperty('--inset', `${inset}px`);
+  camera.setViewOffset(innerWidth, innerHeight, inset / 2, 0, innerWidth, innerHeight);   // also updates the projection
 };
-addEventListener('resize', resize); resize();
+
+// ---- windows: drag by the bar, minimise with the button, double-click the bar to put it back ----
+const wins = [...document.querySelectorAll('.win')];
+const place = (w, x, y) => {                                            // always leaves the whole bar on the page
+  w.classList.add('moved');
+  Object.assign(w.style, { right: 'auto', bottom: 'auto', transform: 'none',
+    left: `${Math.max(0, Math.min(x, innerWidth - w.offsetWidth))}px`, top: `${Math.max(0, Math.min(y, innerHeight - w.querySelector('.bar').offsetHeight))}px` });
+};
+const minimise = (w, on) => {
+  const b = w.querySelector('.bar button'), name = w.querySelector('.bar span').textContent.toLowerCase();
+  w.classList.toggle('min', on); b.textContent = on ? '+' : '–'; b.setAttribute('aria-label', `${on ? 'Open' : 'Minimise'} ${name}`);
+};
+for (const w of wins) {
+  const bar = w.querySelector('.bar'), btn = bar.querySelector('button');
+  let grab = null;
+  if (innerWidth <= 1180 && w.parentNode === $('dock')) minimise(w, true);   // small page: start with the robot in view
+  const front = () => wins.forEach(o => o.classList.toggle('front', o === w));
+  btn.onclick = () => { minimise(w, !w.classList.contains('min')); front(); resize(); };
+  bar.onpointerdown = e => {
+    if (e.button || e.target === btn) return;
+    const r = w.getBoundingClientRect(); grab = { x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top };
+    bar.setPointerCapture(e.pointerId); front();
+  };
+  bar.onpointermove = e => {
+    if (!grab || (!grab.on && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 4)) return;   // a click is not a drag
+    const first = !grab.on; grab.on = true; place(w, e.clientX - grab.dx, e.clientY - grab.dy); if (first) resize();
+  };
+  bar.onpointerup = bar.onpointercancel = () => { grab = null; };
+  bar.ondblclick = e => { if (e.target !== btn) { w.classList.remove('moved'); w.removeAttribute('style'); resize(); } };
+}
+addEventListener('resize', () => { resize(); for (const w of wins) if (w.classList.contains('moved')) place(w, w.offsetLeft, w.offsetTop); });
+resize();
 
 let then = performance.now();
 renderer.setAnimationLoop(now => {

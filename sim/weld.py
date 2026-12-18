@@ -298,4 +298,3 @@ def tips(kind, Q, err=lambda q: 0.):
     for x in Q:
         sl = (x[0], x[1] if off == 2 else 0.); R, t = at_slide(kind, sl); q = x[off:]; A, b = kin.fk(q + err(q))[-1]; out.append(R @ (A @ kin.TIP + b) + t)
     return np.array(out)
-def off_line(P, a, b): u = (b - a) / np.linalg.norm(b - a); x = P - a; return np.linalg.norm(x - np.outer(x @ u, u), axis=1)

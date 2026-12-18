@@ -1,7 +1,7 @@
 """Both rigs as STEP files plus the parts list, without FreeCAD. Writes to cad/build."""
 import os, sys; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, "..", "shim"), os.path.join(HERE, "..")]          # FreeCAD stand-in on cadquery: works without FreeCAD
 import flux_rigs as r, cadquery as cq, csv
-OUT = os.path.join(HERE, "..", "build")
+OUT = os.path.join(HERE, "..", "build"); os.makedirs(OUT, exist_ok=True)
 for k in ("mobile","overhead"):
     out=r.mobile() if k=="mobile" else r.overhead(); rig,rest=out; a=cq.Assembly(name=k); bad=[]; n=0
     def put(name,s,col):

@@ -22,11 +22,11 @@ def depth(kind,m,q,sl,robot,rng):
     r=mj.Renderer(m,CH,CW); r.enable_depth_rendering(); r.update_scene(d,c,op); z=r.render().copy().astype(float); r.disable_depth_rendering(); r.update_scene(d,c,op); rgb=r.render().copy(); r.close(); z0=z.copy()
     g=np.hypot(*np.gradient(z)); z=z*(1+rng.normal(0,.002))+gaussian_filter(rng.normal(0,1,z.shape),1.5)*5.3*.0012*(z/.4)**2; z[g>.02]=np.nan; z[rng.random(z.shape)<.03]=np.nan
     o2,dd2,f2,_=laser_frame(q,R0,p0); Rb=np.array([f2,np.cross(-dd2,f2),-dd2]).T; F=CH/2/np.tan(np.radians(FOVY/2)); v,u=np.mgrid[0:CH,0:CW]; X=np.stack([(u-CW/2+.5)/F*z,-(v-CH/2+.5)/F*z,-z],-1).reshape(-1,3); X=X[np.isfinite(X[:,2])&(X[:,2]>-1)]
-    return X@Rb.T+o2+dd2*.004,rgb,(Rc,o,z0,F)
-def look_around(kind, m, robot, rng):
+    return X@Rb.T+o2+dd2*.004,rgb,(Rc,o,z0,F,z)
+def look_around(kind, m, robot, rng, pics=None):
     """Slide along the table and take pictures. Returns all points where the software believes them, the arm poses used and one colour picture."""
     Q = {y: look(kind, y) for _, y in VIEWS[kind]}; X, rgb = [], None
-    for sl, y in VIEWS[kind]: a, rgb, _ = depth(kind, m, Q[y], sl, robot, rng); X.append(a)
+    for sl, y in VIEWS[kind]: a, rgb, cam = depth(kind, m, Q[y], sl, robot, rng); X.append(a); pics is None or pics.append((sl, Q[y], rgb, cam[-1]))
     return np.concatenate(X)[::4], [(sl, Q[y]) for sl, y in VIEWS[kind]], rgb
 def find_part(kind, X, boxes, zpart, rng):
     """Fit the part drawing to the camera points. Table height is measured first, so only x, y and turn are unknown."""
@@ -100,7 +100,7 @@ def scan_poses(pl, sm, frac, R, p):
             Q = ik.ik(pl.Rb.T @ (P - pl.pb) - SIDE * y - BACK * W, W, phis=[ph]); out += [q[:6] for q in Q if pl.free(q[:6])]
         if len(out) > 10: break
     return out
-def scan_job(kind, R, p, seams, steel, boxes, robot, true_part, rng, log=print, hang=None):
+def scan_job(kind, R, p, seams, steel, boxes, robot, true_part, rng, log=print, hang=None, tries=None):
     """Plan and run the scan. Returns {(seam, place): measured corner in the cell}, the stops used and the spots nobody could see."""
     left = {(i, f) for i, sm in enumerate(seams) for f in places(sm)}; got, stops = {}, []
     for sl in w.spots(kind, p):
@@ -114,7 +114,8 @@ def scan_job(kind, R, p, seams, steel, boxes, robot, true_part, rng, log=print, 
                 x = C[k][i]; W = pl.travel(q, x, tries=80)
                 if not W: C[k][i] = np.full(6, 99.); continue            # do not keep trying the same blocked pose
                 if hang and hang.force(x, sl)[0] > .5: C[k][i] = np.full(6, 99.); continue      # the hose would lie on the part
-                c = corner(scan(x, kind, sl, robot, true_part, rng), x, kind, sl, seams[k[0]], k[1], steel, R, p)
+                xy = scan(x, kind, sl, robot, true_part, rng); c = corner(xy, x, kind, sl, seams[k[0]], k[1], steel, R, p)
+                if tries is not None: tries.append((seams[k[0]]["name"], k[1], sl, x.copy(), xy, c))
                 if c is None: C[k][i] = np.full(6, 99.); continue
                 got[k] = c; segs += [("scan-move", W), ("scan", x)]; q = x; done = k; break
             if done is None: break

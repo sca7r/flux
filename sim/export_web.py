@@ -14,7 +14,7 @@ def export(key):
     s = Show(key); spec = __import__("weld").model(s.kind, s.D["R"], s.D["p"], s.D["shapes"], s.D["clamps"], compiled=False)
     xml = spec.to_xml()
     xml = re.sub(r'meshdir="[^"]*"', 'meshdir="meshes"', xml)            # the browser keeps the meshes in meshes/
-    open(f"{OUT}/{key}.xml", "w").write(xml)
+    open(f"{OUT}/{key}.xml", "w", encoding="utf-8").write(xml)
     K = range(0, s.n, EVERY); seams = [t[5:] for t in sorted(s.first, key=s.first.get)]         # in welding order
     code = [TAGS.index("weld") + seams.index(s.tag[k][5:].rstrip("ab")) if s.tag[k].startswith("weld") else TAGS.index(s.tag[k]) for k in K]
     hoses, rings, lasers = [], [], []
@@ -45,5 +45,5 @@ def export(key):
 
 if __name__ == "__main__":
     os.chdir(os.path.dirname(os.path.abspath(__file__))); os.makedirs(OUT, exist_ok=True)
-    json.dump(RUNS, open(f"{OUT}/runs.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(RUNS, open(f"{OUT}/runs.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for k in RUNS: export(k)

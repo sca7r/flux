@@ -12,6 +12,10 @@ sim/clip_*.mp4
 sim/st_*.png
 weldai/weld_plan.json
 weldai/score_*.json
+# recorded jobs: your customers' words and parts, not for a public repository
+weldai/recordings/
+sim/recordings/
+weldai/train.jsonl
 web/node_modules/
 web/package-lock.json
 *.FCStd
