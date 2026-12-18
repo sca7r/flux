@@ -47,7 +47,7 @@ def save(kind, name, seed, rec, o):
     for n, at, _, _, _, c in S: s, Rt, pt = rec["true"]; q, t, _, _ = see.spot(s[n], at); d = None if c is None else (np.asarray(c) - pt) @ Rt - q; off.append(np.nan if c is None else 1e3 * np.linalg.norm(d - (d @ t) * t))
     prof = np.full((len(S), 121, 2), np.nan, np.float32)
     for i, s in enumerate(S): prof[i, :len(s[4])] = s[4]
-    np.savez_compressed(f, seed=seed, why=str(o.get("why", "")), time_s=o.get("time_s", np.nan), contacts=sum(o.get("bad", {}).values()), part_true=rec["part"], part_found=rec.get("found", [np.nan] * 3),
+    np.savez_compressed(f, seed=seed, why=str(o.get("why", "")), time_s=o.get("time_s", np.nan), contacts=sum(o.get("bad", {}).values()), part_true=rec["part"], part_found=(lambda x, y, r: (x, y, r % (2 * np.pi)))(*rec.get("found", [np.nan] * 3)),
         pic_rgb=np.array([p[2] for p in P]), pic_depth=np.array([p[3] for p in P], np.float16), pic_slide=np.array([p[0] for p in P]), pic_joints=np.array([p[1] for p in P]),
         scan_seam=np.array([s[0] for s in S], str), scan_place=np.array([s[1] for s in S]), scan_slide=np.array([s[2] for s in S]), scan_joints=np.array([s[3] for s in S]), scan_profile=prof, scan_seen=np.array([s[5] is not None for s in S]), scan_error_mm=np.array(off),
         motion=np.asarray(rec.get("Q", []), np.float32), motion_step=np.asarray(rec.get("tag", []), str), weld_name=np.array(list(rec.get("dev", {})), str), weld_error_mm=np.array(list(rec.get("dev", {}).values()), float))
