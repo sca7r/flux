@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>flux_description</name>
+  <version>0.1.0</version>
+  <description>Flux robot model for both rigs (table and overhead): URDF with ros2_control, meshes. Made by sim/export_ros2.py.</description>
+  <maintainer email="harsh@flux.dev">Harsh</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

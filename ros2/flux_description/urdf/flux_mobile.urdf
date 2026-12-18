@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<robot name="flux_mobile">
+  <link name="world"/>
+  <link name="cell">
+    <inertial><origin xyz="0.024359 0.003584 0.560318"/><mass value="207.15066"/><inertia ixx="24.77253926" ixy="-0.80085909" ixz="0.44758333" iyy="45.73896953" iyz="-1.99914361" izz="42.50434602"/></inertial>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_0.stl"/></geometry><material name="mobile_cell_0"><color rgba="0.620000 0.640000 0.670000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_1.stl"/></geometry><material name="mobile_cell_1"><color rgba="0.200000 0.220000 0.250000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_2.stl"/></geometry><material name="mobile_cell_2"><color rgba="0.070000 0.070000 0.070000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_3.stl"/></geometry><material name="mobile_cell_3"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_4.stl"/></geometry><material name="mobile_cell_4"><color rgba="0.100000 0.360000 0.800000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_5.stl"/></geometry><material name="mobile_cell_5"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_6.stl"/></geometry><material name="mobile_cell_6"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_7.stl"/></geometry><material name="mobile_cell_7"><color rgba="0.350000 0.400000 0.380000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_8.stl"/></geometry><material name="mobile_cell_8"><color rgba="0.200000 0.210000 0.230000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_cell_9.stl"/></geometry><material name="mobile_cell_9"><color rgba="0.800000 0.120000 0.100000 1"/></material></visual>
+  </link>
+  <joint name="cell_fixed" type="fixed"><parent link="world"/><child link="cell"/></joint>
+  <link name="carriage">
+    <inertial><origin xyz="-0.116262 -0.455304 1.497715"/><mass value="18.58592"/><inertia ixx="4.44413536" ixy="-0.31074038" ixz="0.50881608" iyy="3.88353039" iyz="1.09449447" izz="1.00450745"/></inertial>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_carriage_0.stl"/></geometry><material name="mobile_carriage_0"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_carriage_1.stl"/></geometry><material name="mobile_carriage_1"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_carriage_2.stl"/></geometry><material name="mobile_carriage_2"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_carriage_3.stl"/></geometry><material name="mobile_carriage_3"><color rgba="0.800000 0.120000 0.100000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_carriage_4.stl"/></geometry><material name="mobile_carriage_4"><color rgba="0.070000 0.070000 0.070000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_carriage_5.stl"/></geometry><material name="mobile_carriage_5"><color rgba="0.200000 0.220000 0.250000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/mobile_carriage_6.stl"/></geometry><material name="mobile_carriage_6"><color rgba="0.120000 0.450000 0.300000 1"/></material></visual>
+  </link>
+  <joint name="slide_x" type="prismatic"><parent link="cell"/><child link="carriage"/><axis xyz="1 0 0"/><limit lower="-0.43" upper="0.43" effort="200" velocity="0.3"/></joint>
+  <link name="arm_base">
+    <inertial><origin xyz="-0.033513 0.000829 -0.272514"/><mass value="3.68348"/><inertia ixx="0.01683784" ixy="0.00007652" ixz="0.00004847" iyy="0.02649102" iyz="-0.00012788" izz="0.03108739"/></inertial>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_0.stl"/></geometry><material name="base_0"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_1.stl"/></geometry><material name="base_1"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_2.stl"/></geometry><material name="base_2"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_3.stl"/></geometry><material name="base_3"><color rgba="0.070000 0.070000 0.070000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_4.stl"/></geometry><material name="base_4"><color rgba="0.050000 0.450000 0.200000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_5.stl"/></geometry><material name="base_5"><color rgba="0.930000 0.940000 0.950000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_6.stl"/></geometry><material name="base_6"><color rgba="0.750000 0.120000 0.100000 1"/></material></visual>
+    <visual><origin xyz="0.000000 0.000000 0.000000"/><geometry><mesh filename="package://flux_description/meshes/base_7.stl"/></geometry><material name="base_7"><color rgba="0.920000 0.700000 0.080000 1"/></material></visual>
+  </link>
+  <joint name="arm_mount" type="fixed"><parent link="carriage"/><child link="arm_base"/><origin xyz="0.000000 -0.180000 1.170000" rpy="0.000000 0.000000 1.570796"/></joint>
+  <link name="shoulder">
+    <inertial><origin xyz="0.000000 0.035028 -0.073878"/><mass value="3.44500"/><inertia ixx="0.04114739" ixy="0.00000000" ixz="-0.00000000" iyy="0.03589977" iyz="-0.00784623" izz="0.01329672"/></inertial>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/shoulder_0.stl"/></geometry><material name="shoulder_0"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/shoulder_1.stl"/></geometry><material name="shoulder_1"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/shoulder_2.stl"/></geometry><material name="shoulder_2"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/shoulder_3.stl"/></geometry><material name="shoulder_3"><color rgba="0.930000 0.940000 0.950000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/shoulder_4.stl"/></geometry><material name="shoulder_4"><color rgba="0.100000 0.360000 0.800000 1"/></material></visual>
+  </link>
+  <joint name="J1" type="revolute"><parent link="arm_base"/><child link="shoulder"/><origin xyz="0.000000 0.000000 0.000000"/><axis xyz="0.000000 0.000000 1.000000"/><limit lower="-2.96706" upper="2.96706" effort="13.1" velocity="1.5"/></joint>
+  <link name="upper">
+    <inertial><origin xyz="0.140964 0.100064 -0.002931"/><mass value="4.19544"/><inertia ixx="0.01169812" ixy="0.00612671" ixz="-0.00066144" iyy="0.05683314" iyz="-0.00005754" izz="0.05550144"/></inertial>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_0.stl"/></geometry><material name="upper_0"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_1.stl"/></geometry><material name="upper_1"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_2.stl"/></geometry><material name="upper_2"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_3.stl"/></geometry><material name="upper_3"><color rgba="0.070000 0.070000 0.070000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_4.stl"/></geometry><material name="upper_4"><color rgba="0.050000 0.450000 0.200000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_5.stl"/></geometry><material name="upper_5"><color rgba="0.100000 0.360000 0.800000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_6.stl"/></geometry><material name="upper_6"><color rgba="0.930000 0.940000 0.950000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_7.stl"/></geometry><material name="upper_7"><color rgba="0.750000 0.120000 0.100000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/upper_8.stl"/></geometry><material name="upper_8"><color rgba="0.920000 0.700000 0.080000 1"/></material></visual>
+  </link>
+  <joint name="J2" type="revolute"><parent link="shoulder"/><child link="upper"/><origin xyz="0.000000 0.000000 0.000000"/><axis xyz="-0.000000 -1.000000 -0.000000"/><limit lower="-0.87266" upper="3.80482" effort="40.0" velocity="1.2"/></joint>
+  <link name="fore">
+    <inertial><origin xyz="0.102868 0.026310 0.001371"/><mass value="2.62197"/><inertia ixx="0.00403978" ixy="-0.00027238" ixz="0.00013898" iyy="0.02661060" iyz="-0.00003391" izz="0.02559653"/></inertial>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_0.stl"/></geometry><material name="fore_0"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_1.stl"/></geometry><material name="fore_1"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_2.stl"/></geometry><material name="fore_2"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_3.stl"/></geometry><material name="fore_3"><color rgba="0.070000 0.070000 0.070000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_4.stl"/></geometry><material name="fore_4"><color rgba="0.050000 0.450000 0.200000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_5.stl"/></geometry><material name="fore_5"><color rgba="0.100000 0.360000 0.800000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_6.stl"/></geometry><material name="fore_6"><color rgba="0.930000 0.940000 0.950000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_7.stl"/></geometry><material name="fore_7"><color rgba="0.750000 0.120000 0.100000 1"/></material></visual>
+    <visual><origin xyz="-0.280000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/fore_8.stl"/></geometry><material name="fore_8"><color rgba="0.920000 0.700000 0.080000 1"/></material></visual>
+  </link>
+  <joint name="J3" type="revolute"><parent link="upper"/><child link="fore"/><origin xyz="0.280000 0.000000 0.000000"/><axis xyz="-0.000000 -1.000000 -0.000000"/><limit lower="-2.32129" upper="-0.13963" effort="19.0" velocity="1.5"/></joint>
+  <link name="wrist">
+    <inertial><origin xyz="0.004154 -0.035578 0.000026"/><mass value="0.62146"/><inertia ixx="0.00046940" ixy="-0.00000689" ixz="0.00000048" iyy="0.00040434" iyz="0.00000006" izz="0.00045783"/></inertial>
+    <visual><origin xyz="-0.510000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist_0.stl"/></geometry><material name="wrist_0"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="-0.510000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist_1.stl"/></geometry><material name="wrist_1"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="-0.510000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist_2.stl"/></geometry><material name="wrist_2"><color rgba="0.100000 0.360000 0.800000 1"/></material></visual>
+    <visual><origin xyz="-0.510000 -0.000000 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist_3.stl"/></geometry><material name="wrist_3"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+  </link>
+  <joint name="J4" type="revolute"><parent link="fore"/><child link="wrist"/><origin xyz="0.230000 0.000000 0.000000"/><axis xyz="-0.000000 -1.000000 -0.000000"/><limit lower="-1.74533" upper="3.05433" effort="5.0" velocity="2.5"/></joint>
+  <link name="wrist2">
+    <inertial><origin xyz="0.621645 0.000000 0.014381"/><mass value="0.62925"/><inertia ixx="0.00052408" ixy="0.00000000" ixz="-0.00027478" iyy="0.00132125" iyz="0.00000000" izz="0.00112196"/></inertial>
+    <visual><origin xyz="-0.000000 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist2_0.stl"/></geometry><material name="wrist2_0"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist2_1.stl"/></geometry><material name="wrist2_1"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist2_2.stl"/></geometry><material name="wrist2_2"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist2_3.stl"/></geometry><material name="wrist2_3"><color rgba="0.100000 0.360000 0.800000 1"/></material></visual>
+    <visual><origin xyz="-0.000000 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/wrist2_4.stl"/></geometry><material name="wrist2_4"><color rgba="0.070000 0.070000 0.070000 1"/></material></visual>
+  </link>
+  <joint name="J5" type="revolute"><parent link="wrist"/><child link="wrist2"/><origin xyz="-0.510000 -0.039500 0.000000"/><axis xyz="1.000000 0.000000 0.000000"/><limit lower="-3.14159" upper="3.14159" effort="5.0" velocity="2.5"/></joint>
+  <link name="tool">
+    <inertial><origin xyz="0.008515 0.005472 -0.066599"/><mass value="1.24325"/><inertia ixx="0.00393775" ixy="-0.00002892" ixz="0.00027322" iyy="0.00412850" iyz="0.00031750" izz="0.00104923"/></inertial>
+    <visual><origin xyz="-0.585500 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/tool_0.stl"/></geometry><material name="tool_0"><color rgba="0.520000 0.540000 0.570000 1"/></material></visual>
+    <visual><origin xyz="-0.585500 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/tool_1.stl"/></geometry><material name="tool_1"><color rgba="0.780000 0.800000 0.830000 1"/></material></visual>
+    <visual><origin xyz="-0.585500 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/tool_2.stl"/></geometry><material name="tool_2"><color rgba="0.100000 0.360000 0.800000 1"/></material></visual>
+    <visual><origin xyz="-0.585500 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/tool_3.stl"/></geometry><material name="tool_3"><color rgba="0.050000 0.450000 0.200000 1"/></material></visual>
+    <visual><origin xyz="-0.585500 0.039500 -0.000000"/><geometry><mesh filename="package://flux_description/meshes/tool_4.stl"/></geometry><material name="tool_4"><color rgba="0.170000 0.170000 0.190000 1"/></material></visual>
+  </link>
+  <joint name="J6" type="revolute"><parent link="wrist2"/><child link="tool"/><origin xyz="0.585500 0.000000 0.000000"/><axis xyz="-0.000000 -0.000000 -1.000000"/><limit lower="-3.14159" upper="3.14159" effort="5.0" velocity="2.5"/></joint>
+  <link name="wire_tip"/>
+  <joint name="tip_fixed" type="fixed"><parent link="tool"/><child link="wire_tip"/><origin xyz="0.077782 0.000000 -0.178282" rpy="0 2.35619449 0"/></joint>
+  <ros2_control name="flux_mobile" type="system">
+    <hardware><plugin>mock_components/GenericSystem</plugin></hardware>
+    <joint name="slide_x">
+      <command_interface name="position"><param name="min">-0.43</param><param name="max">0.43</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="J1">
+      <command_interface name="position"><param name="min">-2.96706</param><param name="max">2.96706</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="J2">
+      <command_interface name="position"><param name="min">-0.87266</param><param name="max">3.80482</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="J3">
+      <command_interface name="position"><param name="min">-2.32129</param><param name="max">-0.13963</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="J4">
+      <command_interface name="position"><param name="min">-1.74533</param><param name="max">3.05433</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="J5">
+      <command_interface name="position"><param name="min">-3.14159</param><param name="max">3.14159</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+    <joint name="J6">
+      <command_interface name="position"><param name="min">-3.14159</param><param name="max">3.14159</param></command_interface>
+      <state_interface name="position"/><state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+</robot>

@@ -1,0 +1,10 @@
+# The whole job: find the part, scan its seams, weld them in the plan's order.
+string part_step_file
+string request
+---
+bool ok
+uint32 welds_done
+float32 worst_error_mm
+string message
+---
+JobState state

@@ -1,0 +1,36 @@
+{
+ "about": "Starting values and hard limits for the Flux torch. Every number has a source. They are starting points: test welds on scrap decide the final values.",
+ "process": "MAG (MIG) short-circuit transfer, solid wire ER70S-6, DC electrode positive",
+ "wire_mm": 0.8,
+ "gas": {"default": "C25 (75 % argon, 25 % CO2), 10-14 l/min", "other": "100 % CO2 gives deeper penetration and more spatter, rougher bead"},
+ "settings_c25": [
+  {"thickness_mm": 1.2, "wire_speed_m_min": 2.7, "volts": 15.5},
+  {"thickness_mm": 1.6, "wire_speed_m_min": 3.4, "volts": 16.0},
+  {"thickness_mm": 2.0, "wire_speed_m_min": 4.2, "volts": 17.0},
+  {"thickness_mm": 3.2, "wire_speed_m_min": 6.6, "volts": 18.5},
+  {"thickness_mm": 4.8, "wire_speed_m_min": 7.6, "volts": 19.5}],
+ "settings_co2": [
+  {"thickness_mm": 1.2, "wire_speed_m_min": 3.0, "volts": 16.5},
+  {"thickness_mm": 1.6, "wire_speed_m_min": 3.3, "volts": 17.5},
+  {"thickness_mm": 2.0, "wire_speed_m_min": 4.3, "volts": 17.5},
+  {"thickness_mm": 3.2, "wire_speed_m_min": 5.1, "volts": 19.0},
+  {"thickness_mm": 4.8, "wire_speed_m_min": 7.6, "volts": 22.0}],
+ "rules": [
+  "Fillet leg: at least 3 mm when the thicker piece is up to 6 mm; at least 5 mm above 6 mm and up to 12 mm (AWS D1.1 minimum sizes).",
+  "Fillet leg along the edge of a piece under 6 mm: never more than that piece's thickness.",
+  "Choose wire speed and volts for the thinner piece, then aim the torch a little more at the thicker one.",
+  "Vertical seams: lower wire speed and volts than flat, because the molten pool runs down.",
+  "Tight or pressure-carrying joints: weld all round without a break, start and stop away from corners, overlap the start by about 10 mm.",
+  "Spread the heat: do not weld neighbouring seams one after another; alternate sides of a plate so it is not pulled over.",
+  "Weld one side of a thin joint if strength allows; weld both sides if the load bends the plate.",
+  "Steel over about 0.3 % carbon, unknown steel, galvanised or painted steel: stop and ask. Zinc fumes are poisonous."],
+ "limits": {"wire_speed_m_min": [2.0, 8.5], "volts": [14, 22], "amps_max_60_percent_duty": 150, "travel_mm_s": [3, 12], "single_pass_leg_mm_max": 5, "thickness_mm": [1.2, 8], "materials": ["mild steel", "structural steel"]},
+ "sources": {
+  "settings": "MIG welding parameter reference sheet, 0.030 in wire, https://m.media-amazon.com/images/I/51TkE7mKDPL.pdf (converted to metric)",
+  "current range of 0.8 mm wire 40-145 A": "https://millerwelds.com/resources/article-library/mig-welding-101",
+  "minimum fillet": "AWS D1.1 table as given by TWI, https://www.twi-global.com/technical-knowledge/faqs/faq-how-do-you-determine-the-minimum-size-of-a-fillet-weld",
+  "maximum fillet on an edge": "AISC 360 J2.2b",
+  "vertical: lower settings": "ESAB, https://esab.com/ad/eur_en/esab-university/blogs/fine-tuning-performance-mastering-mig-welding-machine-settings/",
+  "order, overlap, alternate sides": "common shop practice, to be confirmed by a welding engineer",
+  "torch 150 A at 60 % duty": "MB15-type torch on mixed gas"}
+}

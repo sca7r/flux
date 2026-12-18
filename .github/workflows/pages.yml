@@ -1,0 +1,24 @@
+# Publishes web/ (the browser demo) to GitHub Pages. Repository settings: Pages, Source: GitHub Actions.
+name: Browser demo
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "sim/urdf/meshes/**"]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir _site
+          cp web/index.html web/app.mjs web/run.mjs web/moving.mjs web/screen.mjs web/system.mjs _site/
+          cp -r web/assets _site/assets
+          cp -r sim/urdf/meshes _site/meshes        # the robot meshes live with the simulation, not twice in the repo
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

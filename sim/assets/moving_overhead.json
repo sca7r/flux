@@ -1,0 +1,478 @@
+[
+ {
+  "name": "X-1_pulley",
+  "link": "bridge",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.0,
+   -0.432,
+   1.8695
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "drive": "slide_x",
+  "ratio": 62.893081761006286,
+  "file": "overhead_mv_X-1_pulley.stl"
+ },
+ {
+  "name": "X-1_idler-1",
+  "link": "bridge",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   -0.032,
+   -0.432,
+   1.8449
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "drive": "slide_x",
+  "ratio": -106.38297872340425,
+  "file": "overhead_mv_X-1_idler-1.stl"
+ },
+ {
+  "name": "X-1_idler+1",
+  "link": "bridge",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.032,
+   -0.432,
+   1.8449
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "drive": "slide_x",
+  "ratio": -106.38297872340425,
+  "file": "overhead_mv_X-1_idler+1.stl"
+ },
+ {
+  "name": "X-1_belt",
+  "link": "cell",
+  "rgb": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "type": "belt",
+  "origin": [
+   0.0,
+   -0.432,
+   1.8355
+  ],
+  "u": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "v": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "n": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "ends": [
+   -0.77,
+   0.77
+  ],
+  "gap": 0.032,
+  "drive": "slide_x",
+  "width": 0.015,
+  "thick": 0.0028
+ },
+ {
+  "name": "X+1_pulley",
+  "link": "bridge",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.0,
+   0.432,
+   1.8695
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "drive": "slide_x",
+  "ratio": 62.893081761006286,
+  "file": "overhead_mv_X+1_pulley.stl"
+ },
+ {
+  "name": "X+1_idler-1",
+  "link": "bridge",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   -0.032,
+   0.432,
+   1.8449
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "drive": "slide_x",
+  "ratio": -106.38297872340425,
+  "file": "overhead_mv_X+1_idler-1.stl"
+ },
+ {
+  "name": "X+1_idler+1",
+  "link": "bridge",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.032,
+   0.432,
+   1.8449
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "drive": "slide_x",
+  "ratio": -106.38297872340425,
+  "file": "overhead_mv_X+1_idler+1.stl"
+ },
+ {
+  "name": "X+1_belt",
+  "link": "cell",
+  "rgb": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "type": "belt",
+  "origin": [
+   0.0,
+   0.432,
+   1.8355
+  ],
+  "u": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "v": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "n": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "ends": [
+   -0.77,
+   0.77
+  ],
+  "gap": 0.032,
+  "drive": "slide_x",
+  "width": 0.015,
+  "thick": 0.0028
+ },
+ {
+  "name": "Y_pulley",
+  "link": "carriage",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.0,
+   0.0,
+   1.7965
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "drive": "slide_y",
+  "ratio": 62.893081761006286,
+  "file": "overhead_mv_Y_pulley.stl"
+ },
+ {
+  "name": "Y_idler-1",
+  "link": "carriage",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.0246,
+   -0.032,
+   1.7965
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "drive": "slide_y",
+  "ratio": -106.38297872340425,
+  "file": "overhead_mv_Y_idler-1.stl"
+ },
+ {
+  "name": "Y_idler+1",
+  "link": "carriage",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.0246,
+   0.032,
+   1.7965
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "drive": "slide_y",
+  "ratio": -106.38297872340425,
+  "file": "overhead_mv_Y_idler+1.stl"
+ },
+ {
+  "name": "Y_belt",
+  "link": "bridge",
+  "rgb": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "type": "belt",
+  "origin": [
+   0.034,
+   0.0,
+   1.7965
+  ],
+  "u": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "v": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "n": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "ends": [
+   -0.372,
+   0.372
+  ],
+  "gap": 0.032,
+  "drive": "slide_y",
+  "width": 0.015,
+  "thick": 0.0028
+ },
+ {
+  "name": "Hose_wheel",
+  "link": "carriage",
+  "rgb": [
+   0.85,
+   0.55,
+   0.1
+  ],
+  "type": "spin",
+  "centre": [
+   -0.16670443858145068,
+   0.03807548346315772,
+   2.78
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "drive": "hose",
+  "ratio": 10.0,
+  "file": "overhead_mv_Hose_wheel.stl"
+ },
+ {
+  "name": "Hose_dancer",
+  "link": "carriage",
+  "rgb": [
+   0.85,
+   0.55,
+   0.1
+  ],
+  "type": "dancer",
+  "centre": [
+   0.033295561418549315,
+   0.03807548346315772,
+   2.045
+  ],
+  "at": [
+   0.033295561418549315,
+   0.03807548346315772,
+   2.3167564911817773
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "drive": "hose",
+  "ratio": 10.0,
+  "rise": 0.5,
+  "file": "overhead_mv_Hose_dancer.stl"
+ },
+ {
+  "name": "Hose_dancer_loop",
+  "link": "carriage",
+  "rgb": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "type": "hose_loop",
+  "a": [
+   -0.06670443858145068,
+   0.03807548346315772,
+   2.78
+  ],
+  "b": [
+   0.1332955614185493,
+   0.03807548346315772,
+   2.78
+  ],
+  "dancer": [
+   0.033295561418549315,
+   0.03807548346315772,
+   2.045
+  ],
+  "rd": 0.1,
+  "u": [
+   1,
+   0,
+   0
+  ],
+  "drive": "hose",
+  "rise": 0.5
+ },
+ {
+  "name": "Cable_chain_Y",
+  "link": "bridge",
+  "rgb": [
+   0.17,
+   0.17,
+   0.19
+  ],
+  "type": "chain",
+  "fixed": [
+   -0.115,
+   -0.06,
+   1.842
+  ],
+  "moving": [
+   -0.115,
+   -0.034924516536842275,
+   1.982
+  ],
+  "u": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "down": [
+   -0.0,
+   -0.0,
+   -1.0
+  ],
+  "r": 0.075,
+  "length": 0.56,
+  "fixed_link": "bridge",
+  "moving_link": "carriage",
+  "drive": "slide_y"
+ },
+ {
+  "name": "Cable_chain_X",
+  "link": "cell",
+  "rgb": [
+   0.17,
+   0.17,
+   0.19
+  ],
+  "type": "chain",
+  "fixed": [
+   0.0,
+   -0.53,
+   1.642
+  ],
+  "moving": [
+   0.0,
+   -0.53,
+   1.792
+  ],
+  "u": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "down": [
+   -0.0,
+   -0.0,
+   -1.0
+  ],
+  "r": 0.075,
+  "length": 0.68,
+  "fixed_link": "cell",
+  "moving_link": "bridge",
+  "drive": "slide_x"
+ }
+]

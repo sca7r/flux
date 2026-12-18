@@ -1,0 +1,220 @@
+<mujoco model="flux_mobile">
+  <compiler angle="radian"/>
+
+  <option integrator="implicitfast"/>
+
+  <visual>
+    <global offwidth="1920" offheight="1080"/>
+    <headlight ambient="0.38 0.38 0.38" diffuse="0.35 0.35 0.35"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" name="sky" builtin="gradient" rgb1="0.88 0.91 0.95" rgb2="0.62 0.67 0.74" width="256" height="1536"/>
+    <mesh name="mobile_cell_0" content_type="model/stl" file="meshes/mobile_cell_0.stl"/>
+    <mesh name="mobile_cell_1" content_type="model/stl" file="meshes/mobile_cell_1.stl"/>
+    <mesh name="mobile_cell_2" content_type="model/stl" file="meshes/mobile_cell_2.stl"/>
+    <mesh name="mobile_cell_3" content_type="model/stl" file="meshes/mobile_cell_3.stl"/>
+    <mesh name="mobile_cell_4" content_type="model/stl" file="meshes/mobile_cell_4.stl"/>
+    <mesh name="mobile_cell_5" content_type="model/stl" file="meshes/mobile_cell_5.stl"/>
+    <mesh name="mobile_cell_6" content_type="model/stl" file="meshes/mobile_cell_6.stl"/>
+    <mesh name="mobile_cell_7" content_type="model/stl" file="meshes/mobile_cell_7.stl"/>
+    <mesh name="mobile_cell_8" content_type="model/stl" file="meshes/mobile_cell_8.stl"/>
+    <mesh name="mobile_cell_9" content_type="model/stl" file="meshes/mobile_cell_9.stl"/>
+    <mesh name="mobile_carriage_0" content_type="model/stl" file="meshes/mobile_carriage_0.stl"/>
+    <mesh name="mobile_carriage_1" content_type="model/stl" file="meshes/mobile_carriage_1.stl"/>
+    <mesh name="mobile_carriage_2" content_type="model/stl" file="meshes/mobile_carriage_2.stl"/>
+    <mesh name="mobile_carriage_3" content_type="model/stl" file="meshes/mobile_carriage_3.stl"/>
+    <mesh name="mobile_carriage_4" content_type="model/stl" file="meshes/mobile_carriage_4.stl"/>
+    <mesh name="mobile_carriage_5" content_type="model/stl" file="meshes/mobile_carriage_5.stl"/>
+    <mesh name="mobile_carriage_6" content_type="model/stl" file="meshes/mobile_carriage_6.stl"/>
+    <mesh name="base_0" content_type="model/stl" file="meshes/base_0.stl"/>
+    <mesh name="base_1" content_type="model/stl" file="meshes/base_1.stl"/>
+    <mesh name="base_2" content_type="model/stl" file="meshes/base_2.stl"/>
+    <mesh name="base_3" content_type="model/stl" file="meshes/base_3.stl"/>
+    <mesh name="base_4" content_type="model/stl" file="meshes/base_4.stl"/>
+    <mesh name="base_5" content_type="model/stl" file="meshes/base_5.stl"/>
+    <mesh name="base_6" content_type="model/stl" file="meshes/base_6.stl"/>
+    <mesh name="base_7" content_type="model/stl" file="meshes/base_7.stl"/>
+    <mesh name="shoulder_0" content_type="model/stl" file="meshes/shoulder_0.stl"/>
+    <mesh name="shoulder_1" content_type="model/stl" file="meshes/shoulder_1.stl"/>
+    <mesh name="shoulder_2" content_type="model/stl" file="meshes/shoulder_2.stl"/>
+    <mesh name="shoulder_3" content_type="model/stl" file="meshes/shoulder_3.stl"/>
+    <mesh name="shoulder_4" content_type="model/stl" file="meshes/shoulder_4.stl"/>
+    <mesh name="upper_0" content_type="model/stl" file="meshes/upper_0.stl"/>
+    <mesh name="upper_1" content_type="model/stl" file="meshes/upper_1.stl"/>
+    <mesh name="upper_2" content_type="model/stl" file="meshes/upper_2.stl"/>
+    <mesh name="upper_3" content_type="model/stl" file="meshes/upper_3.stl"/>
+    <mesh name="upper_4" content_type="model/stl" file="meshes/upper_4.stl"/>
+    <mesh name="upper_5" content_type="model/stl" file="meshes/upper_5.stl"/>
+    <mesh name="upper_6" content_type="model/stl" file="meshes/upper_6.stl"/>
+    <mesh name="upper_7" content_type="model/stl" file="meshes/upper_7.stl"/>
+    <mesh name="upper_8" content_type="model/stl" file="meshes/upper_8.stl"/>
+    <mesh name="fore_0" content_type="model/stl" file="meshes/fore_0.stl"/>
+    <mesh name="fore_1" content_type="model/stl" file="meshes/fore_1.stl"/>
+    <mesh name="fore_2" content_type="model/stl" file="meshes/fore_2.stl"/>
+    <mesh name="fore_3" content_type="model/stl" file="meshes/fore_3.stl"/>
+    <mesh name="fore_4" content_type="model/stl" file="meshes/fore_4.stl"/>
+    <mesh name="fore_5" content_type="model/stl" file="meshes/fore_5.stl"/>
+    <mesh name="fore_6" content_type="model/stl" file="meshes/fore_6.stl"/>
+    <mesh name="fore_7" content_type="model/stl" file="meshes/fore_7.stl"/>
+    <mesh name="fore_8" content_type="model/stl" file="meshes/fore_8.stl"/>
+    <mesh name="wrist_0" content_type="model/stl" file="meshes/wrist_0.stl"/>
+    <mesh name="wrist_1" content_type="model/stl" file="meshes/wrist_1.stl"/>
+    <mesh name="wrist_2" content_type="model/stl" file="meshes/wrist_2.stl"/>
+    <mesh name="wrist_3" content_type="model/stl" file="meshes/wrist_3.stl"/>
+    <mesh name="wrist2_0" content_type="model/stl" file="meshes/wrist2_0.stl"/>
+    <mesh name="wrist2_1" content_type="model/stl" file="meshes/wrist2_1.stl"/>
+    <mesh name="wrist2_2" content_type="model/stl" file="meshes/wrist2_2.stl"/>
+    <mesh name="wrist2_3" content_type="model/stl" file="meshes/wrist2_3.stl"/>
+    <mesh name="wrist2_4" content_type="model/stl" file="meshes/wrist2_4.stl"/>
+    <mesh name="tool_0" content_type="model/stl" file="meshes/tool_0.stl"/>
+    <mesh name="tool_1" content_type="model/stl" file="meshes/tool_1.stl"/>
+    <mesh name="tool_2" content_type="model/stl" file="meshes/tool_2.stl"/>
+    <mesh name="tool_3" content_type="model/stl" file="meshes/tool_3.stl"/>
+    <mesh name="tool_4" content_type="model/stl" file="meshes/tool_4.stl"/>
+    <mesh name="mv_Slide_pulley" content_type="model/stl" file="meshes/mobile_mv_Slide_pulley.stl"/>
+    <mesh name="mv_Slide_idler-1" content_type="model/stl" file="meshes/mobile_mv_Slide_idler-1.stl"/>
+    <mesh name="mv_Slide_idler+1" content_type="model/stl" file="meshes/mobile_mv_Slide_idler+1.stl"/>
+    <mesh name="mv_Hose_pulley" content_type="model/stl" file="meshes/mobile_mv_Hose_pulley.stl"/>
+    <mesh name="mv_Hose_dancer" content_type="model/stl" file="meshes/mobile_mv_Hose_dancer.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom size="4 4 0.1" type="plane" contype="0" conaffinity="0" rgba="0.8 0.82 0.84 1"/>
+    <camera name="top" pos="0 0 2" fovy="58"/>
+    <light pos="1.5 2.5 3.5" dir="-0.371391 -0.557086 -0.742781" diffuse="0.45 0.45 0.45"/>
+    <light castshadow="false" pos="-2 1 3" dir="0.505076 -0.303046 -0.808122" diffuse="0.2 0.2 0.2"/>
+    <body name="cell">
+      <inertial pos="0.024359 0.003584 0.560318" quat="0.584918 0.370191 0.611156 0.38382" mass="207.151" diaginertia="46.7313 41.5504 24.7342"/>
+      <geom pos="0 -1.30451e-15 -6.77236e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.62 0.64 0.67 1" density="0" mesh="mobile_cell_0"/>
+      <geom pos="-1.59595e-16 -1.04083e-16 -2.66454e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.22 0.25 1" density="0" mesh="mobile_cell_1"/>
+      <geom pos="-6.93889e-17 2.498e-16 -1.16573e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.07 0.07 0.07 1" density="0" mesh="mobile_cell_2"/>
+      <geom pos="1.94289e-16 3.88578e-16 -2.10942e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="mobile_cell_3"/>
+      <geom pos="-1.11131e-18 8.04912e-16 -4.32987e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.36 0.8 1" density="0" mesh="mobile_cell_4"/>
+      <geom pos="-4.71845e-16 2.60209e-17 -1.16573e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="mobile_cell_5"/>
+      <geom pos="-1.11022e-15 5.20417e-17 -1.05471e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="mobile_cell_6"/>
+      <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.35 0.4 0.38 1" density="0" mesh="mobile_cell_7"/>
+      <geom pos="-1.77636e-15 -8.88178e-16 -3.33067e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.21 0.23 1" density="0" mesh="mobile_cell_8"/>
+      <geom pos="-5.44009e-15 -2.60902e-15 -7.99361e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.8 0.12 0.1 1" density="0" mesh="mobile_cell_9"/>
+      <body name="carriage">
+        <inertial pos="-0.116262 -0.455304 1.49771" quat="0.964086 0.174747 -0.0411741 -0.195722" mass="18.5859" diaginertia="4.58254 4.20084 0.54879"/>
+        <joint name="slide_x" type="slide" range="-0.43 0.43" actuatorfrcrange="-200 200" frictionloss="25" axis="1 0 0"/>
+        <geom pos="5.29091e-17 9.4369e-16 -3.9968e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="mobile_carriage_0"/>
+        <geom pos="0 1.13798e-15 -4.55191e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="mobile_carriage_1"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="mobile_carriage_2"/>
+        <geom pos="0 7.63278e-16 -6.66134e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.8 0.12 0.1 1" density="0" mesh="mobile_carriage_3"/>
+        <geom pos="-8.32667e-17 -2.77556e-16 1.11022e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.07 0.07 0.07 1" density="0" mesh="mobile_carriage_4"/>
+        <geom pos="-6.245e-17 -4.44089e-16 1.77636e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.22 0.25 1" density="0" mesh="mobile_carriage_5"/>
+        <geom pos="5.27356e-16 1.66533e-15 -4.66294e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.12 0.45 0.3 1" density="0" mesh="mobile_carriage_6"/>
+        <body name="arm_base" pos="0 -0.18 1.17" quat="0.707107 0 0 0.707107">
+          <inertial pos="-0.033513 0.000829 -0.272514" quat="-0.00696664 0.708221 -0.0126372 0.705844" mass="3.68348" diaginertia="0.0310911 0.0264881 0.0168371"/>
+          <geom pos="7.35523e-16 4.63221e-22 2.498e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="base_0"/>
+          <geom pos="2.56739e-16 -2.29851e-17 2.33147e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="base_1"/>
+          <geom pos="2.42861e-16 -6.43745e-20 2.16493e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="base_2"/>
+          <geom pos="1.35308e-16 7.37257e-18 1.72085e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.07 0.07 0.07 1" density="0" mesh="base_3"/>
+          <geom pos="0 0 1.38778e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.05 0.45 0.2 1" density="0" mesh="base_4"/>
+          <geom pos="2.42861e-16 -8.76811e-23 2.27596e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.94 0.95 1" density="0" mesh="base_5"/>
+          <geom pos="5.55112e-16 1.2837e-16 2.10942e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.75 0.12 0.1 1" density="0" mesh="base_6"/>
+          <geom pos="5.82867e-16 -1.31839e-16 2.27596e-15" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.92 0.7 0.08 1" density="0" mesh="base_7"/>
+          <body name="shoulder">
+            <inertial pos="0 0.035028 -0.073878" quat="0.988513 -0.151135 0 0" mass="3.445" diaginertia="0.0411474 0.0383564 0.0108401"/>
+            <joint name="J1" range="-2.96706 2.96706" actuatorfrcrange="-13.1 13.1" armature="0.05" damping="0.3 0.3 0.3" frictionloss="0.5"/>
+            <geom pos="0 -1.249e-16 2.77556e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="shoulder_0"/>
+            <geom pos="0 -1.8735e-16 3.88578e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="shoulder_1"/>
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="shoulder_2"/>
+            <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.94 0.95 1" density="0" mesh="shoulder_3"/>
+            <geom pos="1.91906e-22 2.63678e-16 -5.92923e-20" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.36 0.8 1" density="0" mesh="shoulder_4"/>
+            <body name="upper">
+              <inertial pos="0.140964 0.100064 -0.002931" quat="0.551292 0.512317 0.479867 0.450929" mass="4.19544" diaginertia="0.0576597 0.0555011 0.0108718"/>
+              <joint name="J2" range="-0.87266 3.80482" actuatorfrcrange="-40 40" armature="0.15" damping="0.3 0.3 0.3" frictionloss="1" axis="0 -1 0"/>
+              <geom pos="-1.19349e-15 -1.16573e-15 -1.10114e-19" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="upper_0"/>
+              <geom pos="-6.10623e-16 -4.85723e-16 2.1684e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="upper_1"/>
+              <geom pos="-8.04912e-16 -4.44089e-16 1.16552e-18" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="upper_2"/>
+              <geom pos="-1.2837e-16 -4.57967e-16 -1.0842e-17" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.07 0.07 0.07 1" density="0" mesh="upper_3"/>
+              <geom pos="0 -3.60822e-16 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.05 0.45 0.2 1" density="0" mesh="upper_4"/>
+              <geom pos="3.1225e-17 -7.49401e-16 6.46235e-27" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.36 0.8 1" density="0" mesh="upper_5"/>
+              <geom pos="-5.55112e-16 -5.27356e-16 -8.80914e-20" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.94 0.95 1" density="0" mesh="upper_6"/>
+              <geom pos="-9.15934e-16 -6.80012e-16 -1.02349e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.75 0.12 0.1 1" density="0" mesh="upper_7"/>
+              <geom pos="-1.38778e-15 -1.04083e-15 1.38778e-16" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.92 0.7 0.08 1" density="0" mesh="upper_8"/>
+              <body name="fore" pos="0.28 0 0">
+                <inertial pos="0.102868 0.02631 0.001371" quat="0.504063 0.489677 0.513253 0.492653" mass="2.62197" diaginertia="0.0266151 0.0255962 0.0040356"/>
+                <joint name="J3" range="-2.32129 -0.13963" actuatorfrcrange="-19 19" armature="0.05" damping="0.3 0.3 0.3" frictionloss="0.5" axis="0 -1 0"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="fore_0"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="fore_1"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="fore_2"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.07 0.07 0.07 1" density="0" mesh="fore_3"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.05 0.45 0.2 1" density="0" mesh="fore_4"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.36 0.8 1" density="0" mesh="fore_5"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.93 0.94 0.95 1" density="0" mesh="fore_6"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.75 0.12 0.1 1" density="0" mesh="fore_7"/>
+                <geom pos="-0.28 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.92 0.7 0.08 1" density="0" mesh="fore_8"/>
+                <body name="wrist" pos="0.23 0 0">
+                  <inertial pos="0.004154 -0.035578 2.6e-05" quat="0.707435 0.704596 -0.0503336 -0.0233958" mass="0.62146" diaginertia="0.00047014 0.000457812 0.000403618"/>
+                  <joint name="J4" range="-1.74533 3.05433" actuatorfrcrange="-5 5" armature="0.01" damping="0.3 0.3 0.3" frictionloss="0.15" axis="0 -1 0"/>
+                  <geom pos="-0.51 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="wrist_0"/>
+                  <geom pos="-0.51 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="wrist_1"/>
+                  <geom pos="-0.51 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.36 0.8 1" density="0" mesh="wrist_2"/>
+                  <geom pos="-0.51 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="wrist_3"/>
+                  <body name="wrist2" pos="-0.51 -0.0395 0">
+                    <inertial pos="0.621645 0 0.014381" quat="0.583772 0.399012 0.399012 0.583772" mass="0.62925" diaginertia="0.00132125 0.00122906 0.000416979"/>
+                    <joint name="J5" range="-3.14159 3.14159" actuatorfrcrange="-5 5" armature="0.01" damping="0.3 0.3 0.3" frictionloss="0.15" axis="1 0 0"/>
+                    <geom pos="0 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="wrist2_0"/>
+                    <geom pos="0 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="wrist2_1"/>
+                    <geom pos="0 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="wrist2_2"/>
+                    <geom pos="0 0.0395 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.36 0.8 1" density="0" mesh="wrist2_3"/>
+                    <geom pos="0 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.07 0.07 0.07 1" density="0" mesh="wrist2_4"/>
+                    <body name="tool" pos="0.5855 0 0">
+                      <inertial pos="0.008515 0.005472 -0.066599" quat="0.705258 0.00291025 -0.0687319 0.705605" mass="1.24325" diaginertia="0.0041609 0.00396336 0.000991216"/>
+                      <joint name="J6" range="-3.14159 3.14159" actuatorfrcrange="-5 5" armature="0.01" damping="0.3 0.3 0.3" frictionloss="0.15" axis="0 0 -1"/>
+                      <geom pos="-0.5855 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.52 0.54 0.57 1" density="0" mesh="tool_0"/>
+                      <geom pos="-0.5855 0.0395 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.78 0.8 0.83 1" density="0" mesh="tool_1"/>
+                      <geom pos="-0.5855 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.36 0.8 1" density="0" mesh="tool_2"/>
+                      <geom pos="-0.5855 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.05 0.45 0.2 1" density="0" mesh="tool_3"/>
+                      <geom pos="-0.5855 0.0395 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.17 0.17 0.19 1" density="0" mesh="tool_4"/>
+                      <body name="wire_tip" pos="0.077782 0 -0.178282" quat="0.382683 0 0.92388 0"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="part" pos="-0.131595 0.146025 0.9" quat="0.964017 0 0 0.26584">
+      <geom size="0.16 0.1 0.0025" pos="0 0 0.0025" type="box" contype="0" conaffinity="0" rgba="0.27 0.3 0.34 1"/>
+      <geom size="0.04 0.035" pos="-0.0994889 0.000179781 0.04" type="cylinder" contype="0" conaffinity="0" rgba="0.27 0.3 0.34 1"/>
+      <geom size="0.002 0.08 0.035" pos="0.0696394 0 0.04" type="box" contype="0" conaffinity="0" rgba="0.27 0.3 0.34 1"/>
+      <geom size="0.0325 0.002 0.03" pos="0.104139 -0.000744645 0.035" type="box" contype="0" conaffinity="0" rgba="0.27 0.3 0.34 1"/>
+      <geom size="0.015 0.012 0.005" pos="-0.142 -0.083 0.01" type="box" contype="0" conaffinity="0" rgba="0.75 0.2 0.1 1"/>
+      <geom size="0.015 0.012 0.005" pos="-0.142 0.083 0.01" type="box" contype="0" conaffinity="0" rgba="0.75 0.2 0.1 1"/>
+      <geom size="0.015 0.012 0.005" pos="0.142 -0.083 0.01" type="box" contype="0" conaffinity="0" rgba="0.75 0.2 0.1 1"/>
+      <geom size="0.015 0.012 0.005" pos="0.142 0.083 0.01" type="box" contype="0" conaffinity="0" rgba="0.75 0.2 0.1 1"/>
+      <geom size="0.11 0.06 0.0249" pos="0 0 -0.0251" type="box" contype="0" conaffinity="0" rgba="0.75 0.2 0.1 1"/>
+    </body>
+    <body name="mv_Slide_pulley" pos="0 -0.18 0.7735" mocap="true">
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.52 0.54 0.57 1" mesh="mv_Slide_pulley"/>
+    </body>
+    <body name="mv_Slide_idler-1" pos="-0.032 -0.2046 0.7735" mocap="true">
+      <geom type="mesh" contype="0" conaffinity="0" rgba="0.52 0.54 0.57 1" mesh="mv_Slide_idler-1"/>
+    </body>
+    <body name="mv_Slide_idler+1" pos="0.032 -0.2046 0.7735" mocap="true">
+      <geom type="mesh" contype="0" conaffinity="0" rgba="0.52 0.54 0.57 1" mesh="mv_Slide_idler+1"/>
+    </body>
+    <body name="mv_Hose_pulley" pos="0 -0.51 2.032" mocap="true">
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.85 0.55 0.1 1" mesh="mv_Hose_pulley"/>
+    </body>
+    <body name="mv_Hose_dancer" pos="-0.1 -0.61 1.09" mocap="true">
+      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.85 0.55 0.1 1" mesh="mv_Hose_dancer"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="M1" joint="J1" ctrlrange="-13.1 13.1" ctrllimited="true"/>
+    <general name="M2" joint="J2" ctrlrange="-40 40" ctrllimited="true"/>
+    <general name="M3" joint="J3" ctrlrange="-19 19" ctrllimited="true"/>
+    <general name="M4" joint="J4" ctrlrange="-5 5" ctrllimited="true"/>
+    <general name="M5" joint="J5" ctrlrange="-5 5" ctrllimited="true"/>
+    <general name="M6" joint="J6" ctrlrange="-5 5" ctrllimited="true"/>
+  </actuator>
+</mujoco>

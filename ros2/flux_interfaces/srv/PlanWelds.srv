@@ -1,0 +1,7 @@
+# Weld AI: plain words + the part's CAD -> a checked plan. The checker refuses any setting outside the guide.
+string request                    # e.g. "Weld the tube to the plate all round, it must hold water. Mild steel."
+string part_step_file
+---
+bool accepted
+WeldPlan plan
+string[] refused                  # checker reasons, if any

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flux</title>
+<meta name="description" content="Flux: a welding robot that needs no teaching. It finds the part, measures every seam and plans its own welds. Recorded MuJoCo physics run.">
+<style>
+  :root { --bg: #f5f5f7; --ink: #1d1d1f; --mute: #6e6e73; --card: rgba(255,255,255,.82); --line: rgba(0,0,0,.08); --acc: #0071e3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden;
+    font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  canvas { display: block; touch-action: none; }
+  .card { position: fixed; background: var(--card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+  #title { top: 16px; left: 16px; padding: 14px 18px; max-width: min(380px, calc(100vw - 32px)); }
+  #title h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+  #title p { margin: 4px 0 0; color: var(--mute); font-size: 13px; }
+  #doing { top: 16px; right: 16px; padding: 12px 16px; min-width: 240px; max-width: calc(100vw - 32px); }
+  #doing b { display: block; font-size: 16px; font-weight: 600; }
+  #doing span { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
+  #panel { left: 50%; transform: translateX(-50%); bottom: 16px; padding: 12px; display: grid; gap: 10px; width: min(720px, calc(100vw - 32px)); }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  button { height: 34px; min-width: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 11px; background: #fff; color: var(--ink);
+    font: inherit; font-size: 13px; cursor: pointer; transition: background .15s; }
+  button:hover { background: #f0f0f3; } button:active { background: #e6e6eb; }
+  button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #time { flex: 1; accent-color: var(--acc); min-width: 120px; }
+  #clock { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--mute); min-width: 92px; text-align: right; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 2; transition: opacity .4s; }
+  #loading div { text-align: center; color: var(--mute); }
+  #loading b { display: block; color: var(--ink); font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  #info { width: 26px; height: 26px; min-width: 0; padding: 0; border-radius: 50%; font: 600 14px Georgia, serif; vertical-align: 3px; margin-left: 6px; }
+  #about { inset: 16px; margin: auto; max-width: 760px; max-height: calc(100vh - 32px); overflow: auto; padding: 22px 26px; z-index: 3; display: none; background: rgba(255,255,255,.96); }
+  #about.open { display: block; }
+  #about h2 { margin: 0 0 4px; font-size: 20px; } #about h3 { margin: 18px 0 6px; font-size: 15px; }
+  #about p, #about li { color: #3a3a3c; font-size: 14px; } #about ul { margin: 0; padding-left: 18px; }
+  #about table { border-collapse: collapse; width: 100%; font-size: 13px; } #about td { padding: 4px 8px 4px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  #about td:first-child { color: var(--mute); width: 34%; }
+  #about code { font-size: 12.5px; background: #f0f0f3; padding: 1px 5px; border-radius: 5px; }
+  #close { position: sticky; top: 0; float: right; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+  .flow span { background: #f0f0f3; border: 1px solid var(--line); border-radius: 9px; padding: 5px 9px; } .flow i { color: var(--mute); font-style: normal; }
+  #screen { right: 16px; bottom: 16px; width: min(400px, 26vw); padding: 6px; line-height: 0; }
+  #screen canvas { width: 100%; border-radius: 12px; }
+  #system { left: 16px; bottom: 16px; width: min(400px, 26vw); padding: 6px; line-height: 0; }
+  #system canvas { width: 100%; border-radius: 12px; }
+  @media (max-width: 1180px) { #screen, #system { display: none; } }
+  @media (max-width: 760px) { #title p { display: none; } #doing { min-width: 0; max-width: calc(100vw - 150px); padding: 8px 12px; } #doing b { font-size: 14px; } }
+</style>
+</head>
+<body>
+<div id="loading"><div><b>Flux</b><span id="progress">Starting MuJoCo…</span></div></div>
+<div id="title" class="card">
+  <h1>Flux <button id="info" title="System details" aria-label="System details">i</button></h1>
+  <p>A welding robot that needs no teaching: it finds the part, measures every seam with a laser and plans its own welds.
+     Recorded MuJoCo physics run.</p>
+</div>
+<div id="about" class="card" role="dialog" aria-label="System details">
+  <button id="close" aria-label="Close">✕</button>
+  <h2>Flux: how the robot works</h2>
+  <p>A six-joint welding arm that needs no teaching. It is given the part's CAD and a sentence in plain words; it finds the real part,
+     measures every seam, plans its own path and welds. Two cells share the arm and the software: <b>Flux Bench</b> (the arm slides
+     along the table, an operator turns the part when needed) and <b>Flux Gantry</b> (an X-Y gantry over the table, fully autonomous).</p>
+
+  <h3>The loop</h3>
+  <div class="flow"><span>Words + CAD</span><i>→</i><span>Weld AI: which seams, order, settings</span><i>→</i><span>Rule checker</span><i>→</i>
+    <span>Camera: where the part really is</span><i>→</i><span>Laser: where each seam really is</span><i>→</i><span>Path planner</span><i>→</i><span>Controllers + arc</span><i>→</i><span>Check the bead</span></div>
+  <p>Drawings and real parts never match: tacked pieces sit a few millimetres off and the table is never in the same place twice.
+     So nothing is taught: the camera fits the part, the laser re-measures each seam, and the path is planned on the steel that is
+     actually there. That is why the table needs no docking pins and the fixtures can be simple.</p>
+
+  <h3>Software, as ROS 2 nodes</h3>
+  <table>
+    <tr><td>job_manager</td><td>Runs the job as an action (<code>WeldJob</code>): find part, scan, plan, weld, with progress for the screen</td></tr>
+    <tr><td>weld_ai</td><td>Service <code>/plan_welds</code>: plain words + CAD to a weld plan, refused if any setting leaves the welding guide</td></tr>
+    <tr><td>part_locator, seam_finder</td><td>Camera pictures and laser profiles to the part's pose and the real seams (<code>/seams</code>)</td></tr>
+    <tr><td>motion_planner</td><td>Inverse kinematics, torch angle chosen along each seam, collision-free moves between seams</td></tr>
+    <tr><td>arm_controller, slide_controller</td><td>ros2_control joint trajectory controllers; slides move only between welds, then their rail clamps lock</td></tr>
+    <tr><td>welder, operator_screen</td><td>Arc, gas and wire; the job shown to the operator</td></tr>
+  </table>
+  <p>The repository has the message, service and action definitions, the robot model with ros2_control for both rigs, the controller
+     settings and a launch file that drives a recorded run through the controllers on mock hardware. The cell's logic runs in Python today;
+     moving it into the nodes above is the next step.</p>
+
+  <h3>Where the AI sits, and where it does not</h3>
+  <table>
+    <tr><td>Language model</td><td>Qwen, run locally. Decides <i>what</i> and <i>how</i>: seams, order, wire speed, voltage. Every answer is checked before the robot moves; it is scored on a 40-case test set (asks when it must, refuses what it cannot do)</td></tr>
+    <tr><td>Geometry and planning</td><td>Decide <i>where</i>: welding needs about 1 mm, every time, and a reason when it fails. A model that maps pixels straight to motors (a VLA) cannot promise that yet</td></tr>
+    <tr><td>Learning next</td><td>Every run records the scans, the plan and the motion: training data for seam detection from images and for predicting bead quality from settings</td></tr>
+  </table>
+
+  <h3>Simulation first</h3>
+  <ul>
+    <li>MuJoCo physics: motor torque limits, belt stretch, rail friction and clamps, the torch hose as a bending rod.</li>
+    <li>Every weld within 2 mm of its seam; no contact between arm, hose, part, clamps, table or frame in 57,249 checked moments.</li>
+    <li>Every CAD part is checked to hold on to something and not to cut into another part.</li>
+  </ul>
+
+  <h3>Hardware, in short</h3>
+  <p>J1–J3 belt-driven, J4–J6 direct RobStride RS00 motors, hollow last joint for the hose. Slides: the same motor on a belt, HGR20 rails.
+     One 175 mm hose wheel is used for every hose bend on both rigs, so the hose never bends tighter than 100 mm.
+     Both rigs carry the same wire feeder on the moving axis, so the torch hose stays short; a weighted take-up wheel gives and takes back the hose the arm pulls out.</p>
+
+  <h3>On this page</h3>
+  <p>A recorded physics run: MuJoCo sets the joint angles frame by frame and every part follows. Bottom left: the job flow and the nodes working
+     right now. Bottom right: the operator screen (also on the table rig's touch screen). Red: laser. White flash: camera. Faint orange dots: welds planned, not yet done.</p>
+</div>
+<div id="screen" class="card" title="The operator screen"></div>
+<div id="system" class="card" title="The cell software, live"></div>
+<div id="doing" class="card"><b id="what">&nbsp;</b><span id="progressline">&nbsp;</span></div>
+<div id="panel" class="card">
+  <div class="row" id="runs"></div>
+  <div class="row">
+    <button id="play" title="Play / pause (space)">❚❚</button>
+    <input id="time" type="range" min="0" max="1" value="0" step="1" aria-label="Time">
+    <span id="clock"></span>
+    <span class="row" id="speeds"></span>
+  </div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

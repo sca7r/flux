@@ -1,0 +1,21 @@
+__pycache__/
+.venv/
+_old/
+# made by the tools, rebuilt on demand
+sim/assets/run_*.pkl
+sim/assets/hose_*.npy
+sim/assets/log_*.npy
+sim/assets/tg_*.npy
+sim/assets/*_[0-9]*.stl
+sim/*.log
+sim/clip_*.mp4
+sim/st_*.png
+weldai/weld_plan.json
+weldai/score_*.json
+web/node_modules/
+web/package-lock.json
+*.FCStd
+*.FCBak
+_site/
+cad/build/
+ros2/flux_description/meshes/

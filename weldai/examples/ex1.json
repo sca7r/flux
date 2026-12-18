@@ -1,0 +1,3 @@
+{"understood":"Weld the tube to the base plate all the way round on the outside, tight enough to hold water. Steel is mild steel.","material":"mild steel","questions":[],
+"welds":[{"seam":"S3","leg_mm":3,"wire_speed_m_min":6.2,"volts":18.3,"reason":"The tube wall is only 3 mm, so a 3 mm weld is as big as it can carry; one unbroken ring on the outside makes it watertight."}],
+"not_welded":["S4, the same ring inside the tube: not needed for a watertight joint and the torch cannot get in."],"warnings":["Test with water before use: a watertight weld has to be proven, not assumed."]}

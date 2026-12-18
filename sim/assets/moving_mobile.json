@@ -1,0 +1,263 @@
+[
+ {
+  "name": "Slide_pulley",
+  "link": "carriage",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.0,
+   -0.18,
+   0.7735
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "drive": "slide_x",
+  "ratio": 62.893081761006286,
+  "file": "mobile_mv_Slide_pulley.stl"
+ },
+ {
+  "name": "Slide_idler-1",
+  "link": "carriage",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   -0.032,
+   -0.2046,
+   0.7735
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "drive": "slide_x",
+  "ratio": -106.38297872340425,
+  "file": "mobile_mv_Slide_idler-1.stl"
+ },
+ {
+  "name": "Slide_idler+1",
+  "link": "carriage",
+  "rgb": [
+   0.52,
+   0.54,
+   0.57
+  ],
+  "type": "spin",
+  "centre": [
+   0.032,
+   -0.2046,
+   0.7735
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "drive": "slide_x",
+  "ratio": -106.38297872340425,
+  "file": "mobile_mv_Slide_idler+1.stl"
+ },
+ {
+  "name": "Slide_belt",
+  "link": "cell",
+  "rgb": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "type": "belt",
+  "origin": [
+   0.0,
+   -0.214,
+   0.7735
+  ],
+  "u": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "v": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "n": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "ends": [
+   -0.555,
+   0.555
+  ],
+  "gap": 0.032,
+  "drive": "slide_x",
+  "width": 0.015,
+  "thick": 0.0028
+ },
+ {
+  "name": "Tablet_glass",
+  "link": "cell",
+  "rgb": [
+   0.04,
+   0.07,
+   0.11
+  ],
+  "type": "screen",
+  "centre": [
+   0.6817973084027749,
+   0.325,
+   1.2381696369630553
+  ],
+  "normal": [
+   0.9063077870366499,
+   0,
+   0.42261826174069944
+  ],
+  "up": [
+   -0.42261826174069944,
+   0,
+   0.9063077870366499
+  ],
+  "right": [
+   0,
+   1,
+   0
+  ],
+  "size": [
+   0.248,
+   0.156
+  ]
+ },
+ {
+  "name": "Hose_pulley",
+  "link": "carriage",
+  "rgb": [
+   0.85,
+   0.55,
+   0.1
+  ],
+  "type": "spin",
+  "centre": [
+   0.0,
+   -0.51,
+   2.032
+  ],
+  "axis": [
+   -1,
+   0,
+   0
+  ],
+  "drive": "hose",
+  "ratio": 10.0,
+  "file": "mobile_mv_Hose_pulley.stl"
+ },
+ {
+  "name": "Hose_dancer_loop",
+  "link": "carriage",
+  "rgb": [
+   0.07,
+   0.07,
+   0.07
+  ],
+  "type": "hose_loop",
+  "a": [
+   0.0,
+   -0.61,
+   2.032
+  ],
+  "b": [
+   -0.2,
+   -0.61,
+   1.64
+  ],
+  "dancer": [
+   -0.1,
+   -0.61,
+   1.09
+  ],
+  "rd": 0.1,
+  "u": [
+   -1,
+   0,
+   0
+  ],
+  "drive": "hose",
+  "rise": 0.5
+ },
+ {
+  "name": "Hose_dancer",
+  "link": "carriage",
+  "rgb": [
+   0.85,
+   0.55,
+   0.1
+  ],
+  "type": "dancer",
+  "centre": [
+   -0.1,
+   -0.61,
+   1.09
+  ],
+  "at": [
+   -0.1,
+   -0.61,
+   1.09
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "drive": "hose",
+  "ratio": 10.0,
+  "rise": 0.5,
+  "file": "mobile_mv_Hose_dancer.stl"
+ },
+ {
+  "name": "Cable_chain",
+  "link": "cell",
+  "rgb": [
+   0.17,
+   0.17,
+   0.19
+  ],
+  "type": "chain",
+  "fixed": [
+   0.15,
+   -0.61,
+   0.68
+  ],
+  "moving": [
+   -0.231,
+   -0.61,
+   0.83
+  ],
+  "u": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "down": [
+   -0.0,
+   -0.0,
+   -1.0
+  ],
+  "r": 0.075,
+  "length": 0.77,
+  "fixed_link": "cell",
+  "moving_link": "carriage",
+  "drive": "slide_x"
+ }
+]
