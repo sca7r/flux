@@ -4,11 +4,8 @@ Flux is a welding robot that you don't have to program. You give it the drawing 
 
 The aim is to weld with less time, less material and less power, without weaker welds.
 
-**[Open the live demo](https://sca7r.github.io/flux/)** (runs in your browser, also on a phone)
-
+**[Open the live demo](https://sca7r.github.io/flux/)** 
 ![The gantry robot welding a pipe part, played 8 times faster than real](media/gantry.gif)
-
-**Flux is a simulation today.** No real robot has been built yet. The motors, belts, hose and welding paths are tested in a physics simulator first, so mistakes cost nothing.
 
 ## What happens in a job
 
@@ -165,86 +162,5 @@ The training itself is not part of this project yet. Recordings can contain your
 | `scripts/` | Windows shortcuts |
 | `media/` | Pictures and film |
 
-## For developers
-
-<details>
-<summary>Run a new welding job in the simulation (10 to 20 minutes)</summary>
-
-```
-cd sim
-source ../.venv/bin/activate
-sh run_job.sh overhead pipes 3            # robot, part, random start number
-python verify.py run_overhead_pipes.pkl   # did the arm touch anything?
-```
-
-It stops at the first step that fails and tells you which log to read. To make a film, install `opencv-python` and `imageio-ffmpeg`, then run `python film.py overhead_pipes film`.
-</details>
-
-<details>
-<summary>Change the design</summary>
-
-In the FreeCAD Python console, this builds both robots, the arm and the workshop files into `cad/build`:
-
-```
-p = r"<project>/cad/tools/build_freecad.py"; exec(open(p).read(), {"__file__": p})
-```
-
-Without FreeCAD:
-
-```
-python cad/tools/export_step.py      # 3D files and parts list
-python cad/tools/check_support.py    # is every part held by something?
-python cad/tools/check_overlaps.py   # does any part cut into another?
-```
-
-Then update the robot in the simulation:
-
-```
-cd sim
-python export_cad.py
-python build_urdf.py
-python check_urdf.py
-python export_ros2.py
-```
-</details>
-
-<details>
-<summary>Update the web demo</summary>
-
-```
-cd sim && python show.py overhead_pipes && python export_web.py
-cd ../web && npm install && npm test
-```
-
-`npm test` checks that the browser puts the torch in the same place as the simulation. GitHub runs it before each publish and stops if it fails.
-</details>
-
-<details>
-<summary>Run it with ROS 2 (Jazzy)</summary>
-
-Run `python export_ros2.py` in `sim/` first. Then, in a workspace whose `src` folder links to `ros2/`:
-
-```
-colcon build && source install/setup.bash
-ros2 launch flux_description view.launch.py rig:=overhead
-ros2 launch flux_bringup cell.launch.py rig:=overhead replay:=overhead_pipes assets:=<project>/web/assets
-```
-
-The last command plays a recorded job through the robot's controllers, with pretend motors, and records the motion. Add `record:=<folder>` to save it somewhere else, or `record:=""` to switch it off.
-</details>
-
-<details>
-<summary>Run the tests</summary>
-
-```
-cd weldai
-python test_check.py     # the checker stops bad plans
-python test_call.py      # a refused plan is tried again
-python test_score.py     # the scoring works
-python test_record.py    # jobs are saved, compressed and exported correctly
-cd ..
-python -m pytest ros2/flux_cell/test
-```
-</details>
 
 Built with Python, MuJoCo (physics), three.js (web page), FreeCAD and CadQuery (design), Qwen (AI) and ROS 2.
