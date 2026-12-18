@@ -5,7 +5,9 @@ Flux is a welding robot that you don't have to program. You give it the drawing 
 The aim is to weld with less time, less material and less power, without weaker welds.
 
 **[Open the live demo](https://sca7r.github.io/flux/)** 
+
 ![The gantry robot welding a pipe part, played 8 times faster than real](media/gantry.gif)
+
 
 ## What happens in a job
 
