@@ -1,5 +1,4 @@
 // app.mjs -- the browser demo: a recorded Flux welding job, posed by MuJoCo (WASM, run.mjs) frame by frame, drawn with three.js.
-// Why the page looks and works the way it does: DEMO.md
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import loadMujoco from 'https://cdn.jsdelivr.net/npm/@mujoco/mujoco@4.2.0/mujoco.js';
