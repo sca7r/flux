@@ -44,3 +44,39 @@ function quat(R) {                                                      // rotat
   if (e > k) { const s = 2 * Math.sqrt(1 + e - a - k); return [(c - g) / s, (b + d) / s, s / 4, (f + h) / s]; }
   const s = 2 * Math.sqrt(1 + k - a - e); return [(d - b) / s, (c + g) / s, (f + h) / s, s / 4];
 }
+
+export function stages(tagOf, n) {                                        // job-flow step of every moment: moves belong to what comes next
+  const out = new Array(n), last = tagOf.lastIndexOf('weld');
+  let next = 'done', weldedSinceScan = false;
+  for (let i = n - 1; i >= 0; i--) { const t = tagOf[i]; if (t === 'look' || t === 'scan' || t === 'weld') next = t; out[i] = i > last ? 'done' : t === 'look' ? 'find' : t === 'scan' ? 'scan' : ['weld', 'preflow', 'in', 'out'].includes(t) ? 'weld' : next === 'look' ? 'find' : next === 'scan' ? 'scan' : 'weld'; }
+  for (let i = 0; i < n; i++) {                                           // moving towards the first weld after a scan: the planned path
+    const t = tagOf[i]; if (t === 'scan') weldedSinceScan = false; if (t === 'weld') weldedSinceScan = true;
+    if (out[i] === 'weld' && !weldedSinceScan && t !== 'weld' && t !== 'preflow' && t !== 'in') out[i] = 'plan';
+  }
+  return out;
+}
+
+/** The side from which each weld or scan is best seen: tries 24 directions with MuJoCo's ray test, once per piece of work. */
+const DIRS = [.42, .75, 1.3].flatMap(up => Array.from({ length: 8 }, (_, k) => { const a = Math.PI / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * .52 - .3; return [Math.cos(a), Math.sin(a), up]; }));      // from the front outwards
+const FAR = 1.25, BESIDE = [[0, 0, 4], [.2, 0, .6], [-.2, 0, .6], [.1, .1, .4], [-.1, .1, .4]];      // m to the side, m up, points: the torch itself must be seen, and no post may stand beside it
+export function sides(mujoco, run) {
+  const { m, d } = run, c = run.meta.code, geom = new mujoco.IntBuffer(1), views = new Map(); let last = null;
+  const works = k => ['weld', 'scan'].includes(run.tag(k)[0]);
+  const clear = (eye, to, gap) => { const n = Math.hypot(...to.map((x, j) => x - eye[j])), hit = mujoco.mj_ray(m, d, eye, to.map((x, j) => (x - eye[j]) / n), null, 1, -1, geom, null); return hit < 0 || hit > (gap ?? n - .012); };
+  const eyeOf = (v, q) => q.map((x, j) => x + v[j] / Math.hypot(...v) * FAR);
+  function at(i) {
+    let a = i; while (a < c.length - 1 && !works(a)) a++;               // on the way: already look at what comes next
+    if (!works(a)) return last ?? DIRS[0];
+    let b = a; while (a > 0 && c[a - 1] === c[a]) a--; while (b < c.length - 1 && c[b + 1] === c[a]) b++;
+    if (!views.has(a)) {
+      const score = DIRS.map((v, k) => -k * .12 + (last ? .5 * (v[0] * last[0] + v[1] * last[1]) : 0));      // rather stay on the same side
+      for (const f of [.05, .25, .5, .75, .95]) {
+        const q = run.tip(Math.round(a + (b - a) * f)); q[2] += .004;
+        DIRS.forEach((v, k) => { const w = Math.hypot(v[0], v[1]); for (const [s, h, p] of BESIDE) if (clear(eyeOf(v, q), [q[0] - v[1] / w * s, q[1] + v[0] / w * s, q[2] + h], s ? .6 : null)) score[k] += p; });
+      }
+      views.set(a, DIRS[score.indexOf(Math.max(...score))]); run.setFrame(i);
+    }
+    return last = views.get(a);
+  }
+  return { at, sees: (eye, q) => clear(eye, [q[0], q[1], q[2] + .004]), eyeOf };
+}
