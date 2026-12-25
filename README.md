@@ -25,8 +25,13 @@ Steps 1 to 4 and steps 5 to 7 both work, but they are not joined yet. The simula
 
 ## Two robots, one arm
 
+<p align="center">
+  <img src="media/flux_arm.webp" alt="The white and blue Flux arm on its own" width="60%">
+</p>
+
 | Flux Gantry | Flux Bench |
 |---|---|
+| ![The gantry: the arm hangs from a frame above the table](media/flux_overhead.webp) | ![The bench: the arm stands on a rolling welding table](media/flux_mobile.webp) |
 | ![Gantry robot welding](media/gantry.gif) | ![Bench robot welding](media/bench.gif) |
 | The arm hangs from a frame and moves in two directions above the table. It reaches all sides of the part without help. | The arm slides along the back of a welding table. If it can't reach a joint, it asks you to turn the part. |
 
